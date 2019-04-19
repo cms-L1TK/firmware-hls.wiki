@@ -26,6 +26,29 @@ In this document let's try to collect our best practices.
 * Use setters and getters to hide implementation;
    * Follow CMSSW standards such that the setter for quantity Q has 'set' prepended and the getter is just the quantity, i.e., `setQ()` and `q()` (note lower case first letter for the getter). 
 * Use of class templates can avoid code duplication.
+* Declare variables in the deepest scope possible to help the HLS compiler better understand data dependencies. It may help to minimize hardware usage because the compiler does not need to preserve the variable data across loops.
+* Avoid `break` and `continue` statement in loops. It's very expensive to use `break` and `continue` statements in terms of both hardware resource and timing
+* Consider avoiding nested if-else statements in loops, if this can be done without introducing more complicated logic. Nested if-else statements inside loops can be expensive because such statements are synthesized as combinational logic and cannot be parallelized. One way is to replace if-statements with the conditional operation, i.e. instead of:
+````c++
+   int zbin = stubz;
+   if(start!=ibin) zbin += 8;
+  ````
+re-write this as:
+````c++
+   int zbin = (start!=ibin) ? stubz+8 : stubz;
+  ````
+Using conditional operation will enable the HLS compiler to use a simple multiplexer to assign value to `zbin`, instead of generating complex combinational control logic.
+* Re-order code to perform load operations in parallel. For example, from the following code, the HLS compiler will schedule the loading of array values to be sequential,
+````c++
+   bool isSkip = arr1[i] || arr2[j] || arr3[k];
+  ````
+whereas the following will enable the compiler to schedule the array accesses in parallel,
+````c++
+   bool tmp1 = arr1[i];
+   bool tmp2 = arr2[j];
+   bool tmp3 = arr3[j];
+   bool isSkip = tmp1 || tmp2 || tmp3;
+  ````
 
 ### RAMs
 We use the following model for the inter-module RAMs in the project. 
