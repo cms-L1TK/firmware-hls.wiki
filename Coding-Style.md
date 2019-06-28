@@ -18,10 +18,11 @@ In this document let's try to collect our best practices.
 
 ## HLS specific practice
 
-* General constants start with k. e.g. `kNumEvents` and are declared `constexpr`
+* General constants start with k. e.g. `kNumEvents` and are declared `constexpr`, or "static const" where this doesn't work.
 * Constants specifying number of bits are defined in the relevant memory header file, start with 'k' and end with 'Size', i.e., `kChi2Size`
    * alternate proposal: start with B & capitalized. e.g `BCHI2` ?
 * Size constants are declared via enum
+* Don't use `static' variables unless they are `const', since if multiple copies of an algo block are created, they will cause cross-talk between them.
 * Class data members end with underscore. e.g. `raw_`.
 * Use setters and getters to hide implementation;
    * Follow CMSSW standards such that the setter for quantity Q has 'set' prepended and the getter is just the quantity, i.e., `setQ()` and `q()` (note lower case first letter for the getter). 
