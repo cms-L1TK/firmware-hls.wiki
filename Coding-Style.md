@@ -4,28 +4,30 @@ The primary guideline is to follow the CMS guidelines, as outlined in [this CMSS
 
 In this document let's try to collect our best practices.
 
-## General good coding practice
+## General good coding practice for C++ & HLS
 
 1. Avoid hard-wired constants buried in code.
    * Commonly varied constants should be declared in Constants.h type-file or via CMSSW cfg params.
-2. Avoid lots of almost identical lines of code. Or almost duplicate code. Keep code short.
-3. Add plenty of comments, especially when the code obscure, but even if it seems clear to you. 
+2. Class data members end with underscore. e.g. `raw_`.
+3. Use setters and getters to hide implementation;
+   * Follow CMSSW standards such that the setter for quantity Q has 'set' prepended and the getter is just the quantity, 
+     i.e., `setQ()` and `q()` (note lower case first letter for the getter).
+4. Class names start with upper-case letter. Variables & functions start with lower-case letter.
+5. Avoid lots of almost identical lines of code. Or almost duplicate code. Keep code short.
+6. Add plenty of comments, especially when the code obscure, but even if it seems clear to you. 
    * The class definition file should contain a short description of the class at the start of the file
-4. Put class implementation in separate file (.cc) to declaration (.h).
+7. Put class implementation in separate file (.cc) to declaration (.h).
    * Or put at end of .h file if templated classes prevent use of .cc.
-5. Git PRs reviewed by another person before merge to master.
+8. Git PRs reviewed by another person before merge to master.
    * this is technically enforced in this repository
 
-## HLS specific practice
+## Additional HLS specific recommendations
 
 * General constants start with k. e.g. `kNumEvents` and are declared `constexpr`, or "static const" where this doesn't work.
 * Constants specifying number of bits are defined in the relevant memory header file, start with 'k' and end with 'Size', i.e., `kChi2Size`
    * alternate proposal: start with B & capitalized. e.g `BCHI2` ?
 * Size constants are declared via enum
-* Don't use `static' variables unless they are `const', since if multiple copies of an algo block are created, they will cause cross-talk between them.
-* Class data members end with underscore. e.g. `raw_`.
-* Use setters and getters to hide implementation;
-   * Follow CMSSW standards such that the setter for quantity Q has 'set' prepended and the getter is just the quantity, i.e., `setQ()` and `q()` (note lower case first letter for the getter). 
+* Don't use `static' variables unless they are `const', since if multiple copies of an algo block are created, they will cause cross-talk between them. 
 * Use of class templates can avoid code duplication.
 * Declare variables in the deepest scope possible to help the HLS compiler better understand data dependencies. It may help to minimize hardware usage because the compiler does not need to preserve the variable data across loops.
 * Avoid `break` and `continue` statement in loops. It's very expensive to use `break` and `continue` statements in terms of both hardware resource and timing
