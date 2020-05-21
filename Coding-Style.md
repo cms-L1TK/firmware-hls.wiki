@@ -1,6 +1,6 @@
 # Coding Style for HLS 
 
-The primary guideline is to follow the CMS guidelines, as outlined in [this CMSSW style guide](http://cms-sw.github.io/cms_coding_rules.html).
+The primary guideline is to follow the CMS guidelines, as outlined in [this CMSSW style guide](http://cms-sw.github.io/cms_coding_rules.html). The code submitted in a pull request will automatically be subjected to the same `clang-tidy` checks that CMS code is, and code will have to pass those checks before being accepted into the master branch. 
 
 In this document let's try to collect our best practices.
 
