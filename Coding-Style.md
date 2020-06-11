@@ -20,6 +20,13 @@ In this document let's try to collect our best practices.
    * Or put at end of .h file if templated classes prevent use of .cc.
 8. Git PRs reviewed by another person before merge to master.
    * this is technically enforced in this repository
+9. Do not use `#pragma once` to avoid duplicate inclusion of header files. Instead, use include guards with the following format:
+```c++
+#ifndef SubdirectoryName_FileName_h
+#define SubdirectoryName_FileName_h
+…
+#endif
+```
 
 ## Additional HLS specific recommendations
 
