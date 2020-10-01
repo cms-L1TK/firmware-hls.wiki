@@ -14,7 +14,7 @@ Here we document branches on which active development is taking place.
 | [IR_Update](https://github.com/cms-tracklet/firmware-hls/tree/IR_Update) | Sarah Seif El Nasr-Storey | Update of the InputRouter |
 | [KF_ian](https://github.com/cms-tracklet/firmware-hls/tree/KF_ian) | Ian Tomalin |  |
 | [MatchProcessor](https://github.com/cms-tracklet/firmware-hls/tree/MatchProcessor) | Brent Yates | First working version of the MatchProcessor module, combining the functionality of the PR, ME, and MC |
-| [MCconst](https://github.com/cms-tracklet/firmware-hls/tree/MCconst) | Brent Yates | Removes hard-wired from all processing modules |
+| [MCconst](https://github.com/cms-tracklet/firmware-hls/tree/MCconst) | Brent Yates | Removes hard-wired constants from all processing modules |
 | [ME_supermodule](https://github.com/cms-tracklet/firmware-hls/tree/ME_supermodule) | Noah Zipper | Test of an ME supermodule, combining several individual MEs into one module |
 | [fixPRMEMC](https://github.com/cms-tracklet/firmware-hls/tree/fixPRMEMC) | Rui Zou |  |
 | [MatchEngineUpdate](https://github.com/cms-tracklet/firmware-hls/tree/MatchEngineUpdate) | Rui Zou |  |
